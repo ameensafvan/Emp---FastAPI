@@ -1,21 +1,10 @@
 from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker, declarative_base, Session
 
-#define and create database connection
-SQLALCHEMY_DATABASE_URL = "mysql+pymysql://root:Ameen%40123@localhost/emdb"
+DATABASE_URL = "mysql+pymysql://root:password@localhost:3306/db"
+#used for connecting database
+engine = create_engine(DATABASE_URL)
 
-engine = create_engine(SQLALCHEMY_DATABASE_URL)
+SessionLocal = sessionmaker(bind = engine)
 
-#session 
-SessionLocal = sessionmaker(autocommit = False, autoflush = False, bind = engine)
-
-#used for models
 Base = declarative_base()
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
